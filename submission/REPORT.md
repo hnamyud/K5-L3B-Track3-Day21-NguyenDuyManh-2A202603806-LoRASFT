@@ -3,7 +3,7 @@
 Nhóm: Nguyễn Duy Mạnh (cá nhân) · Máy: GPU local (NVIDIA GeForce RTX 4050 Laptop 6 GB, bf16) · Adapter: live do nhóm train
 Đường: LogiX · Model: Qwen/Qwen3-0.6B
 Repo: K5-L3B-Track3-Day21-NguyenDuyManh-2A202603806-LoRASFT · Thành viên và đóng góp: xem `TEAM.md`
-Link adapter / GGUF: [điền link HF hoặc Drive] · Công cụ AI đã dùng: Antigravity (hỗ trợ thiết lập môi trường, chạy lệnh, kiểm tra lỗi)
+Link adapter / GGUF: (cần cập nhật link HF/Drive sau khi upload `adapters/n21-lora` và `out/n21-*.gguf`) · Công cụ AI đã dùng: Antigravity (hỗ trợ thiết lập môi trường, chạy lệnh, kiểm tra lỗi)
 
 ## 1 · Mask audit
 Trong mode `decision` (mẫu `A-0002`, quyết định 3/4), chỉ có 37/1,194 token (3.1%) của quyết định cuối (`<tool_call>…</tool_call><|im_end|>`) mang loss. Toàn bộ system prompt, định nghĩa tool, tin nhắn user, các lượt gọi tool trước đó, mọi `<tool_response>` và cặp thẻ `<think></think>` đều bị loại khỏi loss (`-100`). Tool result bắt buộc bị loại vì đó là phản hồi từ môi trường (SQLite); nếu tính loss lên nó sẽ dạy model tự bịa observation thay vì đọc kết quả thật.
@@ -25,10 +25,12 @@ Kết luận: LoRA SFT thắng áp đảo prompt mạnh nhất của chính base
 ## 4 · Export
 | file | MB | pass^k |
 |---|---|---|
-| trước export (HF) | — | [số] |
-| [điền file] | [số] | [số] |
+| trước export (HF, cùng 30 dev tasks) | — | 1.00 |
+| `n21-f16.gguf` | 1198.2 | 1.00 |
+| `n21-Q8_0.gguf` | 639.4 | 1.00 |
+| `n21-Q4_K_M.gguf` | 396.7 | 0.87 |
 
-[viết 1–2 câu: export có làm mất gì không? template có nằm trong GGUF không?]
+Export sang `f16` và `Q8_0` không làm mất điểm nào (`pass^3 = 1.00`, `Q8_0` giảm gần một nửa dung lượng còn 639.4 MB); khi nén xuống `Q4_K_M` (396.7 MB), `pass^3` giảm từ `1.00` xuống `0.87` (`pass^1 = 0.94`, `format = 1.00`) do sai số lượng tử hóa 4-bit làm model chọn nhầm tham số ở một vài ca khó. Chat template có nằm đầy đủ trong file GGUF (`template_in_gguf = true`, 4,168 ký tự) và được `llama-server --jinja` áp dụng nhất quán (`same_task_ids = true`).
 
 ## 5 · Điều chúng tôi chưa chắc
-[viết: giới hạn của phép đo: số task, k, một seed, máy khác nhau …]
+Phép đo mới chạy với một seed duy nhất (`seed = 21`), `k = 3` (`temperature = 0.7`), tập dev gồm 60 task mỗi contract (bước export chạy trên slice 30 task đầu) và chưa thử baseline `many-shot` (`--many`) cho base model. Dữ liệu LogiX-VN là synthetic với 6 tool cố định và 5 luật vận hành, nên mức `pass^3 = 1.00` phản ánh khả năng học tốt phân phối hẹp này chứ chưa chứng minh khả năng khái quát hóa sang domain ngoài phân phối hay các nhiệm vụ mở rộng khác. Ngoài ra, toàn bộ thí nghiệm mới dùng một cấu hình LoRA cố định (`r=16, lr=2e-4, 1 epoch`) trên GPU RTX 4050 (`bf16`) và chưa kiểm chứng regression trên các tác vụ hội thoại tổng quát ngoài SQL.
