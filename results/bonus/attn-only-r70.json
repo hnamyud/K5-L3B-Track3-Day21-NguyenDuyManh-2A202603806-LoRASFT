@@ -1,0 +1,58 @@
+{
+ "experiment": "target q_proj,v_proj vs all-linear (param-matched)",
+ "config": {
+  "model_id": "Qwen/Qwen3-0.6B",
+  "contracts": [
+   "tool"
+  ],
+  "r": 70,
+  "alpha": 140,
+  "dropout": 0.05,
+  "target_modules": [
+   "q_proj",
+   "v_proj"
+  ],
+  "lr": 0.0002,
+  "epochs": 1.0,
+  "effective_batch": 8,
+  "batch_size": 1,
+  "max_length": 1536,
+  "warmup_steps": 10,
+  "seed": 21,
+  "max_rows": null,
+  "out": "adapters/bonus-attn-r70",
+  "data": null,
+  "mask": "last"
+ },
+ "trainable_params": 10035200,
+ "total_params": 606085120,
+ "wall_s": 1029.0,
+ "runs": [
+  {
+   "name": "bonus-attn-r70-tool-zero",
+   "contract": "tool",
+   "mode": "zero",
+   "pass1": 0.9944,
+   "pass_k": 0.9833,
+   "format": 1.0,
+   "prompt_tokens_per_call": 1056,
+   "tokens_per_solved": 3422,
+   "n_tasks": 60,
+   "k": 3,
+   "label": "live"
+  },
+  {
+   "name": "bonus-attn-r70-sql-few",
+   "contract": "sql",
+   "mode": "few",
+   "pass1": 0.3611,
+   "pass_k": 0.3,
+   "format": 1.0,
+   "prompt_tokens_per_call": 471,
+   "tokens_per_solved": 1427,
+   "n_tasks": 60,
+   "k": 3,
+   "label": "live"
+  }
+ ]
+}

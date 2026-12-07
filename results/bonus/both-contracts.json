@@ -1,0 +1,77 @@
+{
+ "experiment": "train both contracts (tool + sql)",
+ "config": {
+  "model_id": "Qwen/Qwen3-0.6B",
+  "contracts": [
+   "tool",
+   "sql"
+  ],
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "target_modules": "all-linear",
+  "lr": 0.0002,
+  "epochs": 1.0,
+  "effective_batch": 8,
+  "batch_size": 1,
+  "max_length": 1536,
+  "warmup_steps": 10,
+  "seed": 21,
+  "max_rows": null,
+  "out": "adapters/bonus-both-contracts",
+  "data": null,
+  "mask": "last"
+ },
+ "dataset": {
+  "read": 1058,
+  "after_verdict_filter": 782,
+  "after_dedupe": 727,
+  "rows": 1407,
+  "tokens": 1224073,
+  "supervised_tokens": 46029,
+  "supervised_share": 0.0376
+ },
+ "trainable_params": 10092544,
+ "wall_s": 1423.9,
+ "runs": [
+  {
+   "name": "bonus-both-tool-zero",
+   "contract": "tool",
+   "mode": "zero",
+   "pass1": 0.9,
+   "pass_k": 0.8833,
+   "format": 1.0,
+   "prompt_tokens_per_call": 1049,
+   "tokens_per_solved": 3689,
+   "n_tasks": 60,
+   "k": 3,
+   "label": "live"
+  },
+  {
+   "name": "bonus-both-sql-zero",
+   "contract": "sql",
+   "mode": "zero",
+   "pass1": 0.9667,
+   "pass_k": 0.9667,
+   "format": 1.0,
+   "prompt_tokens_per_call": 256,
+   "tokens_per_solved": 300,
+   "n_tasks": 60,
+   "k": 3,
+   "label": "live"
+  },
+  {
+   "name": "bonus-both-sql-few",
+   "contract": "sql",
+   "mode": "few",
+   "pass1": 0.8167,
+   "pass_k": 0.7833,
+   "format": 1.0,
+   "prompt_tokens_per_call": 471,
+   "tokens_per_solved": 623,
+   "n_tasks": 60,
+   "k": 3,
+   "label": "live"
+  }
+ ]
+}
