@@ -4,7 +4,7 @@ Tên nhóm: Cá nhân · Lớp: L3B · Repo: K5-L3B-Track3-Day21-NguyenDuyManh-2
 
 | STT | Họ và tên | MSSV | Vai trò | Đã nộp link LMS |
 |---|---|---|---|---|
-| 1 | Nguyễn Duy Mạnh (cá nhân) | 2A202603806 | Thực hiện toàn bộ CP1–CP4 | chưa |
+| 1 | Nguyễn Duy Mạnh (cá nhân) | 2A202603806 | Thực hiện toàn bộ CP1–CP4 | có |
 
 # Cá nhân
 
